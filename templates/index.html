@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Inicio{% endblock %}
+
+{% block content %}
+<h2 class="mb-4 text-center">Publicaciones recientes</h2>
+
+{% if posts %}
+  {% for post in posts %}
+  <div class="card mb-3">
+    <div class="card-body">
+      <h4>{{ post['title'] }}</h4>
+      <p>{{ post['content'] }}</p>
+      <small class="text-muted">Por {{ post['author'] }} - {{ post['created_at'] }}</small>
+    </div>
+  </div>
+  {% endfor %}
+{% else %}
+  <div class="alert alert-warning text-center">No hay publicaciones todavía.</div>
+{% endif %}
+{% endblock %}
